@@ -1,0 +1,29 @@
+ROJO166 WEBSITE V2 — CONFIGURADO
+================================
+
+DATOS CONFIGURADOS
+- Discord: https://dc.gg/lasextaimalaya
+- YouTube destacado: https://www.youtube.com/@Rojo166
+- Kick: 249 seguidores (dato proporcionado por el creador)
+- Twitch: 834 seguidores (dato proporcionado por el creador)
+- YouTube: 61 suscriptores (dato proporcionado por el creador)
+
+NOTA SOBRE YOUTUBE
+El enlace facilitado es la página del canal, no un enlace de inserción de vídeo.
+Por eso la sección destacada muestra ROJO166 y abre el canal directamente.
+Para incrustar un vídeo dentro de la web, reemplaza youtubeEmbed en site-data.js
+por una URL del tipo https://www.youtube.com/embed/ID_DEL_VIDEO.
+
+PUBLICAR EN CLOUDFLARE PAGES
+1. Descomprime este ZIP.
+2. Entra en https://dash.cloudflare.com/
+3. Abre Workers & Pages > Create application > Pages.
+4. Selecciona Direct Upload / Upload assets.
+5. Sube todos los archivos de esta carpeta.
+6. Usa el nombre de proyecto rojo166 si está disponible y despliega.
+7. Cloudflare asignará un subdominio gratuito *.pages.dev.
+
+IMPORTANTE
+Las cifras son las que proporcionó el creador; no se han verificado automáticamente
+con las plataformas. Actualízalas cuando cambien en site-data.js.
+El estado en vivo de Kick/Twitch no está conectado a sus API.
