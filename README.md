@@ -1,93 +1,24 @@
-# React + Vite + Hono + Cloudflare Workers
+# ROJO166 Website — Cloudflare Pages
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/vite-react-template)
+Sitio estático responsive en español, con estética anime/gaming rojo y negro, secciones de directos, videos, anime/AMV, IA y redes.
 
-> [!NOTE]
-> This template is no longer maintained. For new projects, use [`react-starter-template`](https://github.com/cloudflare/templates/tree/main/react-starter-template) instead.
+## Publicar en Cloudflare Pages
+1. Descomprime `ROJO166_Website.zip`.
+2. En Cloudflare abre **Workers & Pages → Pages → Create a project → Upload assets** (o abre el proyecto Pages `rojo166` y usa **Create deployment**).
+3. Sube el contenido de esta carpeta. `index.html` debe quedar en la raíz del sitio, no dentro de otra carpeta.
+4. Cuando tengas un dominio, agrégalo en **Custom domains**. El reproductor de Twitch toma automáticamente el dominio desde el que se abre la web.
 
-This template provides a minimal setup for building a React application with TypeScript and Vite, designed to run on Cloudflare Workers. It features hot module replacement, ESLint integration, and the flexibility of Workers deployments.
+## Configuración
+Edita `site-config.js`:
+- `starviosUrl`: URL exacta de tu perfil Starvios.
+- `tiktokVideoUrl`: URL de un video individual de TikTok para mostrar su reproductor dentro de la página.
 
-![React + TypeScript + Vite + Cloudflare Workers](https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/fc7b4b62-442b-4769-641b-ad4422d74300/public)
+## Actualización diaria y contenido
+- La fecha y el año se actualizan automáticamente cada día.
+- El reproductor de YouTube apunta al canal `@Rojoamvs`; las subidas nuevas aparecen según la disponibilidad del reproductor de YouTube.
+- Los reproductores de Kick y Twitch muestran el canal en vivo cuando está transmitiendo.
+- TikTok solo permite insertar de forma fiable videos individuales; para cambiar el clip destacado, actualiza `tiktokVideoUrl`.
+- Starvios se muestra como enlace de perfil; se necesita la URL exacta y que Starvios ofrezca un reproductor público para poder incrustar video en la página.
 
-<!-- dash-content-start -->
-
-🚀 Supercharge your web development with this powerful stack:
-
-- [**React**](https://react.dev/) - A modern UI library for building interactive interfaces
-- [**Vite**](https://vite.dev/) - Lightning-fast build tooling and development server
-- [**Hono**](https://hono.dev/) - Ultralight, modern backend framework
-- [**Cloudflare Workers**](https://developers.cloudflare.com/workers/) - Edge computing platform for global deployment
-
-### ✨ Key Features
-
-- 🔥 Hot Module Replacement (HMR) for rapid development
-- 📦 TypeScript support out of the box
-- 🛠️ ESLint configuration included
-- ⚡ Zero-config deployment to Cloudflare's global network
-- 🎯 API routes with Hono's elegant routing
-- 🔄 Full-stack development setup
-- 🔎 Built-in Observability to monitor your Worker
-
-Get started in minutes with local development or deploy directly via the Cloudflare dashboard. Perfect for building modern, performant web applications at the edge.
-
-<!-- dash-content-end -->
-
-## Getting Started
-
-To start a new project with this template, run:
-
-```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/vite-react-template
-```
-
-A live deployment of this template is available at:
-[https://react-vite-template.templates.workers.dev](https://react-vite-template.templates.workers.dev)
-
-## Development
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server with:
-
-```bash
-npm run dev
-```
-
-Your application will be available at [http://localhost:5173](http://localhost:5173).
-
-## Production
-
-Build your project for production:
-
-```bash
-npm run build
-```
-
-Preview your build locally:
-
-```bash
-npm run preview
-```
-
-Deploy your project to Cloudflare Workers:
-
-```bash
-npm run build && npm run deploy
-```
-
-Monitor your workers:
-
-```bash
-npx wrangler tail
-```
-
-## Additional Resources
-
-- [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
-- [Vite Documentation](https://vitejs.dev/guide/)
-- [React Documentation](https://reactjs.org/)
-- [Hono Documentation](https://hono.dev/)
+## Importante
+La web no inventa métricas ni estados de directo. Las cifras de seguidores y la importación automática de publicaciones de redes requieren APIs oficiales y credenciales autorizadas; no se simulan en esta versión.
