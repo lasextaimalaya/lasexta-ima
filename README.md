@@ -1,24 +1,40 @@
-# ROJO166 Website — Cloudflare Pages
+# ROJO166 Website · Cloudflare Pages
 
-Sitio estático responsive en español, con estética anime/gaming rojo y negro, secciones de directos, videos, anime/AMV, IA y redes.
+## Incluye
+- `index.html`: web principal responsive, anime/gaming/IA, directos Kick y Twitch, YouTube y TikTok embed.
+- `admin.html`: editor visual de textos, perfiles, videos y novedades.
+- `content.json`: contenido inicial editable.
+- `site-config.js`: perfiles y URL de TikTok destacado.
+- `functions/api/content.js`: API Pages Functions para guardar contenido global en Cloudflare KV.
 
 ## Publicar en Cloudflare Pages
-1. Descomprime `ROJO166_Website.zip`.
-2. En Cloudflare abre **Workers & Pages → Pages → Create a project → Upload assets** (o abre el proyecto Pages `rojo166` y usa **Create deployment**).
-3. Sube el contenido de esta carpeta. `index.html` debe quedar en la raíz del sitio, no dentro de otra carpeta.
-4. Cuando tengas un dominio, agrégalo en **Custom domains**. El reproductor de Twitch toma automáticamente el dominio desde el que se abre la web.
+Sube todos los archivos y carpetas manteniendo su estructura al proyecto Pages.
 
-## Configuración
-Edita `site-config.js`:
-- `starviosUrl`: URL exacta de tu perfil Starvios.
-- `tiktokVideoUrl`: URL de un video individual de TikTok para mostrar su reproductor dentro de la página.
+## Activar el guardado online del editor
+1. En Cloudflare Dashboard → Workers & Pages → tu proyecto → Settings → Functions, crea un binding KV con variable `ROJO_CONTENT` y selecciona/crea un namespace KV.
+2. En Settings → Variables and Secrets, crea el secreto `ADMIN_PASSWORD` con una contraseña larga y única.
+3. Despliega de nuevo el proyecto.
+4. Abre `/admin.html`, escribe la contraseña y pulsa **Conectar y cargar**.
+5. Edita y pulsa **Guardar y publicar**. Los cambios quedan guardados en KV y `/api/content` los entrega a la web.
 
-## Actualización diaria y contenido
-- La fecha y el año se actualizan automáticamente cada día.
-- El reproductor de YouTube apunta al canal `@Rojoamvs`; las subidas nuevas aparecen según la disponibilidad del reproductor de YouTube.
-- Los reproductores de Kick y Twitch muestran el canal en vivo cuando está transmitiendo.
-- TikTok solo permite insertar de forma fiable videos individuales; para cambiar el clip destacado, actualiza `tiktokVideoUrl`.
-- Starvios se muestra como enlace de perfil; se necesita la URL exacta y que Starvios ofrezca un reproductor público para poder incrustar video en la página.
+Si no configuras KV, puedes cargar `content.json` en el editor, editar y descargar el nuevo `content.json`; reemplaza el archivo en el proyecto y vuelve a desplegar. La vista previa local solo afecta al navegador actual.
 
-## Importante
-La web no inventa métricas ni estados de directo. Las cifras de seguidores y la importación automática de publicaciones de redes requieren APIs oficiales y credenciales autorizadas; no se simulan en esta versión.
+## Reproductores y limitaciones
+- Twitch: player oficial; el dominio publicado se pasa como `parent` automáticamente.
+- Kick: player embebido `player.kick.com/Rojo166`.
+- YouTube: iframe del canal; para un video concreto se puede editar la lista de videos desde el panel.
+- TikTok: embed oficial del perfil y soporte de video individual mediante URL. La disponibilidad del embed depende de TikTok y sus permisos.
+- Starvios: se intenta mostrar el perfil en iframe y siempre se ofrece enlace directo. Si Starvios bloquea iframes o no ofrece player público, no es posible forzar reproducción dentro de la web; la reproducción debe abrirse en Starvios.
+
+La fecha y el año de la portada se actualizan automáticamente cada día. Los feeds y estadísticas en vivo requieren APIs oficiales y credenciales; no se inventan datos ni se simulan directos.
+
+
+## Nueva sección: Red de creadores
+- La página incluye `#creadores` con tarjetas adaptables para múltiples creadores.
+- En `/admin.html`, el propietario puede agregar, editar o quitar perfiles desde el campo **Red de creadores**.
+- Formato por línea: `Nombre | Plataforma | Usuario | URL del canal | Descripción | URL de vista previa | URL de reproductor incrustado`.
+- Los campos de vista previa y reproductor son opcionales. Usa únicamente URLs HTTPS públicas y reproductores oficiales compatibles con inserción.
+- Los creadores se guardan dentro de `creators` en `content.json` o Cloudflare KV mediante el panel privado existente.
+
+## Publicación
+Sube el contenido completo del ZIP a Cloudflare Pages, conservando la carpeta `functions/api/content.js`. No se ha publicado automáticamente en tu cuenta: el ZIP es el paquete listo para desplegar.

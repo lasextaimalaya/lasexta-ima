@@ -1,0 +1,32 @@
+{
+  "site": {
+    "title": "ROJO166",
+    "tagline": "Anime · Gaming · Inteligencia artificial",
+    "description": "Directos, gameplays, anime, AMV y experimentos con IA.",
+    "heroCta": "Ver directo en Kick",
+    "featuredVideo": ""
+  },
+  "profiles": {
+    "twitch": "Rojo166",
+    "kick": "Rojo166",
+    "tiktok": "rojoa166",
+    "starvios": "https://starvios.com/Rojo166",
+    "youtube": "https://www.youtube.com/@Rojoamvs"
+  },
+  "videos": [
+    {
+      "title": "El Streamer Maldito",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/@Rojoamvs",
+      "description": "Serie anime original de ROJO166."
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-20",
+      "title": "ROJO166 Website",
+      "description": "Nueva web anime, gaming e IA."
+    }
+  ],
+  "creators": []
+}

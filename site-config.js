@@ -1,8 +1,6 @@
-// Personaliza aquí los enlaces que falten. No necesitas editar index.html.
+// Configuración pública de enlaces de ROJO166.
 window.ROJO166_CONFIG = {
-  // Pega la URL pública de tu perfil de Starvios, por ejemplo: "https://starvios.com/@tuusuario"
-  starviosUrl: "",
-  // Pega la URL completa de un video de TikTok para que se reproduzca dentro de la web.
-  // Ejemplo: "https://www.tiktok.com/@usuario/video/1234567890123456789"
+  starviosUrl: "https://starvios.com/Rojo166",
+  tiktokProfileUrl: "https://www.tiktok.com/@rojoa166",
   tiktokVideoUrl: ""
 };
