@@ -1,37 +1,19 @@
-ROJO166 — PAQUETE PARA CLOUDFLARE WORKERS
-========================================
-Vista previa pública actual:
-https://lasexta-ima.lasexta.workers.dev/
+ROJO166 — módulo de creadores de contenido
 
-El paquete mantiene la identidad ROJO166 en rojo/negro, los reproductores
-incrustados de Kick y Twitch, enlaces a redes, comunidad, proyectos y
-el feed de las últimas publicaciones públicas de YouTube.
+CONTENIDO
+- index.html: página independiente con tarjetas para ELTRUENOZ y TEMIBL3.
+- assets/eltruenoz-logo.webp: logo enviado para ELTRUENOZ.
 
-ACTUALIZACIÓN AUTOMÁTICA
-- /api/youtube consulta los canales @Rojo166 y @Rojoamvs.
-- El resultado se almacena en caché durante 24 horas; después se renueva
-  cuando llega la siguiente consulta.
-- La página muestra la fecha/hora de la consulta del feed.
-- Los directos se muestran en reproductores incrustados. La disponibilidad
-  depende de que Kick/Twitch permitan el embed y de que el canal transmita.
+IMPORTANTE PARA TWITCH
+Twitch exige que el dominio donde se inserta el reproductor aparezca en el parámetro parent.
+En index.html, busca:
+  parent=localhost
+y reemplaza localhost por el hostname exacto de tu web, sin https:// ni rutas.
+Por ejemplo:
+  parent=lasexta-ima.lasexta.workers.dev
 
-IMPORTANTE SOBRE DATOS EN TIEMPO REAL
-Los números de seguidores configurados son las últimas cifras compartidas,
-no un contador en vivo. Para estadísticas exactas y estados de directo
-verificados se necesitan las API oficiales/credenciales de cada plataforma.
-Instagram y TikTok no entregan todas las publicaciones automáticamente
-sin conectar sus APIs o un proveedor autorizado.
-
-PUBLICAR EN EL WORKER EXISTENTE (lasexta-ima)
-1. Descomprime este ZIP.
-2. Instala Node.js y Wrangler si vas a desplegar desde tu PC.
-3. Abre una terminal dentro de esta carpeta (donde está wrangler.jsonc).
-4. Ejecuta: npx wrangler login
-5. Ejecuta: npx wrangler deploy
-6. Abre la vista previa pública indicada arriba y verifica el sitio.
-
-Para revisar cambios sin reemplazar producción, utiliza Wrangler Preview:
-consulta https://developers.cloudflare.com/workers/previews/.
-
-EDITAR ENLACES Y CIFRAS
-Modifica site-data.js. No coloques claves API privadas en archivos públicos.
+INSTALACIÓN
+Este ZIP es un módulo independiente, no reemplaza ni modifica el sitio principal.
+Puedes subir el contenido de la carpeta a una ruta propia (por ejemplo /creadores/).
+Para integrarlo en la portada existente y conservar exactamente su diseño, hace falta el
+código fuente actual del sitio (ZIP del proyecto o HTML/CSS/JS de la página).
