@@ -1,0 +1,19 @@
+ROJO166 — módulo de creadores de contenido
+
+CONTENIDO
+- index.html: página independiente con tarjetas para ELTRUENOZ y TEMIBL3.
+- assets/eltruenoz-logo.webp: logo enviado para ELTRUENOZ.
+
+IMPORTANTE PARA TWITCH
+Twitch exige que el dominio donde se inserta el reproductor aparezca en el parámetro parent.
+En index.html, busca:
+  parent=localhost
+y reemplaza localhost por el hostname exacto de tu web, sin https:// ni rutas.
+Por ejemplo:
+  parent=lasexta-ima.lasexta.workers.dev
+
+INSTALACIÓN
+Este ZIP es un módulo independiente, no reemplaza ni modifica el sitio principal.
+Puedes subir el contenido de la carpeta a una ruta propia (por ejemplo /creadores/).
+Para integrarlo en la portada existente y conservar exactamente su diseño, hace falta el
+código fuente actual del sitio (ZIP del proyecto o HTML/CSS/JS de la página).
